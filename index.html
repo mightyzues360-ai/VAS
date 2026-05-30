@@ -622,7 +622,7 @@
             height: 300px;
             border: 0;
             border-radius: var(--radius);
-            filter: grayscale(80%) invert(95%) contrast(112%);
+            filter: none;
         }
 
         .lead-form {
@@ -678,6 +678,34 @@
             margin-top: 14px;
             color: var(--success);
             font-weight: 800;
+        }
+
+        .form-status.error {
+            color: var(--danger);
+        }
+
+        .form-field.invalid input,
+        .form-field.invalid select,
+        .form-field.invalid textarea {
+            border-color: var(--danger);
+        }
+
+        .verification-panel {
+            display: grid;
+            gap: 16px;
+            padding: 18px 0 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .verification-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .hidden {
+            display: none !important;
         }
 
         .hidden-field {
@@ -1244,68 +1272,21 @@
                         <div><strong>Email</strong><br><a href="mailto:info@vishwakarmaarchstudio.com">info@vishwakarmaarchstudio.com</a></div>
                         <div><strong>WhatsApp</strong><br><a href="https://wa.me/917376790542" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
                     </div>
-                    <iframe class="map-frame" title="Map showing Bhagwanpur, Varanasi" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3607.7289520443216!2d82.9868725!3d25.2818981!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398e33002220d9b9%3A0xbcc0e20e8b2a1a2!2sBhagwanpur%2C%20Varanasi%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1711400000000!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <iframe class="map-frame" title="Map preview" src="https://www.google.com/maps/embed?pb=!1m17!1m11!1m3!1d150.43701319189614!2d83.00023225534909!3d25.27159367274041!2m2!1f0!2f0.584273538972103!3m2!1i1024!2i768!4f48.69018683864687!3m3!1m2!1s0x83d3d9cc218795bd%3A0x572670b79aa6aa61!2sVishwakarma%20Arch%20Studio%20(VAS)!5e1!3m2!1sen!2sin!4v1780136921687!5m2!1sen!2sin" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <p class="map-link"><strong>Location preview:</strong> <a href="https://www.google.com/maps/embed?pb=!1m17!1m11!1m3!1d150.43701319189614!2d83.00023225534909!3d25.27159367274041!2m2!1f0!2f0.584273538972103!3m2!1i1024!2i768!4f48.69018683864687!3m3!1m2!1s0x83d3d9cc218795bd%3A0x572670b79aa6aa61!2sVishwakarma%20Arch%20Studio%20(VAS)!5e1!3m2!1sen!2sin!4v1780136921687!5m2!1sen!2sin" target="_blank" rel="noopener noreferrer">Open map preview</a></p>
                 </aside>
 
-                <form id="lead-form" class="panel lead-form" action="https://formsubmit.co/info@vishwakarmaarchstudio.com" method="POST" novalidate>
-                    <input type="hidden" name="_subject" value="New website enquiry - Vishwakarma Arch Studio">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_captcha" value="true">
-                    <input type="hidden" name="_autoresponse" value="Thank you for contacting Vishwakarma Arch Studio. We have received your enquiry and will review your project details shortly. For urgent support, call or WhatsApp +91 73767 90542.">
-                    <input type="hidden" name="_next" value="">
-                    <label class="hidden-field" for="company">Company</label>
-                    <input class="hidden-field" id="company" name="_honey" tabindex="-1" autocomplete="off">
-
-                    <div class="form-grid">
-                        <div class="form-field">
-                            <label for="name">Name *</label>
-                            <input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
-                            <span class="field-help" data-error-for="name"></span>
-                        </div>
-                        <div class="form-field">
-                            <label for="email">Email *</label>
-                            <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
-                            <span class="field-help" data-error-for="email"></span>
-                        </div>
-                        <div class="form-field">
-                            <label for="phone">Phone *</label>
-                            <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="^[0-9+()\\-\\s]{8,18}$" maxlength="18" required>
-                            <span class="field-help" data-error-for="phone"></span>
-                        </div>
-                        <div class="form-field">
-                            <label for="project-type">Project Type *</label>
-                            <select id="project-type" name="project_type" required>
-                                <option value="">Select project type</option>
-                                <option>Architecture Design</option>
-                                <option>Interior Design</option>
-                                <option>Turnkey Construction</option>
-                                <option>3D BIM Modeling</option>
-                                <option>MEP Coordination</option>
-                                <option>Scan to BIM</option>
-                            </select>
-                            <span class="field-help" data-error-for="project-type"></span>
-                        </div>
-                        <div class="form-field full">
-                            <label for="budget">Budget *</label>
-                            <select id="budget" name="budget" required>
-                                <option value="">Select budget range</option>
-                                <option>Under INR 5 lakh</option>
-                                <option>INR 5-15 lakh</option>
-                                <option>INR 15-50 lakh</option>
-                                <option>INR 50 lakh+</option>
-                                <option>BIM scope based quote</option>
-                            </select>
-                            <span class="field-help" data-error-for="budget"></span>
-                        </div>
-                        <div class="form-field full">
-                            <label for="message">Message *</label>
-                            <textarea id="message" name="message" minlength="20" maxlength="1200" required placeholder="Share plot size, location, service required, timeline, or BIM scope."></textarea>
-                            <span class="field-help" data-error-for="message"></span>
-                        </div>
+                <aside class="panel lead-form static-contact">
+                    <p class="eyebrow">Contact</p>
+                    <h3>Request a Consultation</h3>
+                    <p>You can reach Vishwakarma Arch Studio by phone, email, or WhatsApp. For quick responses, call or message us directly.</p>
+                    <div class="contact-list">
+                        <div><strong>Phone</strong><br><a href="tel:+917376790542">+91 73767 90542</a></div>
+                        <div><strong>Email</strong><br><a href="mailto:info@vishwakarmaarchstudio.com">info@vishwakarmaarchstudio.com</a></div>
+                        <div><strong>WhatsApp</strong><br><a href="https://wa.me/917376790542" target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></div>
                     </div>
-                    <button class="btn btn-primary" type="submit">Send Enquiry</button>
-                    <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-                </form>
+                    <p class="muted">We removed the interactive contact form to keep this site fully static. If you prefer, include your project details in the email or call us directly.</p>
+                </aside>
             </div>
         </section>
     </main>
@@ -1441,47 +1422,269 @@
         }
 
         const leadForm = document.getElementById("lead-form");
+        if (leadForm) {
         const formStatus = document.getElementById("form-status");
+        const submitButton = leadForm.querySelector('[type="submit"]');
+        const verificationPanel = document.getElementById("verification-step");
+        const verificationEmailLabel = document.getElementById("verification-email");
+        const verificationCodeInput = document.getElementById("verification-code");
+        const verifyCodeButton = document.getElementById("verify-code-btn");
+        const resendCodeButton = document.getElementById("resend-code-btn");
         let lastSubmitAt = 0;
+        let verificationSent = false;
+        let emailVerified = false;
+        let verificationCode = "";
+        let verificationExpiresAt = 0;
 
-        leadForm.addEventListener("submit", (event) => {
-            formStatus.textContent = "";
+        const emailVerificationConfig = {
+            serviceId: "service_5smycj2",
+            templateId: "template_u8c8o7l",
+            userId: "KYkHMgRefxj8E2YNf"
+        };
+
+        const emailVerificationBrand = {
+            companyName: "Vishwakarma Arch Studio",
+            logoUrl: "https://mightyzues360-ai.github.io/VAS/vas-logo.png"
+        };
+
+        function isEmailVerificationConfigured() {
+            return (
+                emailVerificationConfig.serviceId &&
+                emailVerificationConfig.templateId &&
+                emailVerificationConfig.userId &&
+                !emailVerificationConfig.serviceId.includes("YOUR_") &&
+                !emailVerificationConfig.templateId.includes("YOUR_") &&
+                !emailVerificationConfig.userId.includes("YOUR_")
+            );
+        }
+
+        function setStatus(message, type = "info") {
+            formStatus.textContent = message;
+            formStatus.classList.toggle("error", type === "error");
+            formStatus.classList.toggle("success", type === "success");
+        }
+
+        function clearErrors() {
             document.querySelectorAll(".field-help").forEach((item) => item.textContent = "");
+            document.querySelectorAll(".form-field.invalid").forEach((field) => field.classList.remove("invalid"));
+        }
 
-            const now = Date.now();
-            if (now - lastSubmitAt < 15000) {
-                event.preventDefault();
-                formStatus.textContent = "Please wait a few seconds before sending another enquiry.";
-                return;
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const error = document.querySelector(`[data-error-for="${fieldId}"]`);
+            if (field) {
+                field.closest(".form-field")?.classList.add("invalid");
+            }
+            if (error) {
+                error.textContent = message;
+            }
+        }
+
+        function validateEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+        }
+
+        function validatePhone(value) {
+            const normalized = value.trim();
+            return /^[+0-9()\-\s]{8,20}$/.test(normalized) && /[0-9].*[0-9].*[0-9].*[0-9].*[0-9].*[0-9].*[0-9].*[0-9]/.test(normalized);
+        }
+
+        function validateForm() {
+            const fieldIds = ["name", "email", "phone", "project-type", "budget", "message"];
+            let valid = true;
+
+            fieldIds.forEach((id) => {
+                const field = document.getElementById(id);
+                if (!field) return;
+                field.setCustomValidity("");
+
+                if (id === "email" && field.value.trim() && !validateEmail(field.value)) {
+                    field.setCustomValidity("Please enter a valid email address.");
+                }
+
+                if (id === "phone" && field.value.trim() && !validatePhone(field.value)) {
+                    field.setCustomValidity("Enter a valid phone number using digits, spaces, +, -, or parentheses.");
+                }
+
+                if (!field.validity.valid) {
+                    valid = false;
+                    showFieldError(id, field.validationMessage || "Please complete this field.");
+                }
+            });
+
+            return valid;
+        }
+
+        function validateVerificationInput() {
+            const code = verificationCodeInput.value.trim();
+            verificationCodeInput.setCustomValidity("");
+
+            if (!/^[0-9]{6}$/.test(code)) {
+                verificationCodeInput.setCustomValidity("Enter the 6-digit verification code.");
             }
 
+            if (!verificationCodeInput.validity.valid) {
+                showFieldError("verification-code", verificationCodeInput.validationMessage || "Enter the verification code.");
+                return false;
+            }
+
+            return true;
+        }
+
+        function sanitizeFormFields() {
             [...leadForm.elements].forEach((field) => {
                 if (field.name && typeof field.value === "string" && field.type !== "hidden") {
                     field.value = sanitizeValue(field.value);
                 }
             });
+        }
 
-            if (!leadForm.checkValidity()) {
-                event.preventDefault();
-                const fields = ["name", "email", "phone", "project-type", "budget", "message"];
-                fields.forEach((id) => {
-                    const field = document.getElementById(id);
-                    const error = document.querySelector(`[data-error-for="${id}"]`);
-                    if (!field.validity.valid) {
-                        error.textContent = field.validationMessage;
+        function generateVerificationCode() {
+            return Math.floor(100000 + Math.random() * 900000).toString();
+        }
+
+        async function sendVerificationCode(email) {
+            if (!isEmailVerificationConfigured()) {
+                throw new Error("Email verification is not configured. Please add EmailJS service ID, template ID, and user ID.");
+            }
+
+            verificationCode = generateVerificationCode();
+            verificationExpiresAt = Date.now() + 10 * 60 * 1000;
+
+            const payload = {
+                service_id: emailVerificationConfig.serviceId,
+                template_id: emailVerificationConfig.templateId,
+                user_id: emailVerificationConfig.userId,
+                template_params: {
+                    to_email: email,
+                    user_email: email,
+                    recipient_email: email,
+                    recipient: email,
+                    reply_to: email,
+                    from_email: email,
+                    email: email,
+                    verification_code: verificationCode,
+                    name: document.getElementById("name").value.trim(),
+                    company_name: emailVerificationBrand.companyName,
+                    company: emailVerificationBrand.companyName,
+                    logo_url: emailVerificationBrand.logoUrl,
+                    logo: emailVerificationBrand.logoUrl
+                }
+            };
+
+            // Log payload for debugging (remove in production)
+            try { console.info('EmailJS payload', payload); } catch (e) {}
+
+            const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const responseBody = await response.text();
+            if (!response.ok) {
+                let details = responseBody;
+                try {
+                    const json = JSON.parse(responseBody);
+                    details = json.error || json.message || responseBody;
+                } catch (err) {
+                    details = responseBody;
+                }
+                throw new Error(`Verification email request failed (${response.status}): ${details}`);
+            }
+        }
+
+        function showVerificationPanel(email) {
+            verificationEmailLabel.textContent = email;
+            verificationCodeInput.value = "";
+            verificationPanel.classList.remove("hidden");
+            submitButton.textContent = "Verify & send enquiry";
+        }
+
+        function hideVerificationPanel() {
+            verificationPanel.classList.add("hidden");
+            verificationCodeInput.value = "";
+            submitButton.textContent = "Send Enquiry";
+        }
+
+        function verifyCodeInput() {
+            clearErrors();
+            setStatus("");
+
+            if (!verificationSent) {
+                setStatus("Please submit your enquiry details first to receive a verification code.", "error");
+                return false;
+            }
+
+            if (!validateVerificationInput()) {
+                setStatus("Enter the verification code sent to your email.", "error");
+                return false;
+            }
+
+            if (Date.now() > verificationExpiresAt) {
+                setStatus("Your verification code has expired. Please resend a new code.", "error");
+                return false;
+            }
+
+            if (verificationCodeInput.value.trim() !== verificationCode) {
+                setStatus("The verification code is incorrect. Try again or resend.", "error");
+                return false;
+            }
+
+            emailVerified = true;
+            setStatus("Email verified. Sending your enquiry now…", "success");
+            return true;
+        }
+
+        async function submitFormData() {
+            lastSubmitAt = Date.now();
+            submitButton.disabled = true;
+            setStatus("Sending enquiry securely…", "info");
+
+            const ajaxEndpoint = leadForm.action.replace("https://formsubmit.co/", "https://formsubmit.co/ajax/");
+            const formData = new FormData(leadForm);
+            formData.set("_next", window.location.href);
+            // Set reply-to so the company receives the visitor email as reply address
+            try {
+                const visitorEmail = document.getElementById('email').value.trim();
+                if (visitorEmail) formData.set('_replyto', visitorEmail);
+            } catch (e) {
+                console.warn('Could not set _replyto on form data', e);
+            }
+
+            try {
+                const response = await fetch(ajaxEndpoint, {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        Accept: "application/json"
                     }
                 });
-                formStatus.textContent = "Please fix the highlighted fields.";
-                return;
+
+                if (!response.ok) {
+                    throw new Error(`Status ${response.status}`);
+                }
+
+                const data = await response.json();
+                if (data.success || data.message === "Message sent successfully.") {
+                    setStatus("Thank you! Your enquiry has been sent. We will respond soon.", "success");
+                    leadForm.reset();
+                    hideVerificationPanel();
+                    verificationSent = false;
+                    emailVerified = false;
+                    verificationCode = "";
+                } else {
+                    throw new Error(data.message || "Failed to send enquiry.");
+                }
+            } catch (error) {
+                console.error("Lead form submit failed:", error);
+                setStatus("Unable to send enquiry right now. Please try again or email info@vishwakarmaarchstudio.com.", "error");
+            } finally {
+                submitButton.disabled = false;
             }
 
-            if (document.getElementById("company").value) {
-                event.preventDefault();
-                return;
-            }
-
-            lastSubmitAt = now;
-            formStatus.textContent = "Sending enquiry securely...";
             if (window.gtag) {
                 window.gtag("event", "generate_lead", {
                     event_category: "Contact",
@@ -1491,17 +1694,96 @@
             if (window.clarity) {
                 window.clarity("event", "lead_form_submit");
             }
-        });
+        }
 
-        document.getElementById("year").textContent = new Date().getFullYear();
-        loadAnalytics();
-    </script>
-</body>
-</html>
-     if (window.clarity) {
-                window.clarity("event", "lead_form_submit");
+        async function submitLeadForm(event) {
+            event.preventDefault();
+            clearErrors();
+            setStatus("");
+
+            if (document.getElementById("company").value) {
+                return;
+            }
+
+            sanitizeFormFields();
+
+            if (!verificationSent) {
+                if (!validateForm()) {
+                    setStatus("Please fix the highlighted fields.", "error");
+                    return;
+                }
+
+                const email = document.getElementById("email").value.trim();
+                try {
+                    await sendVerificationCode(email);
+                    verificationSent = true;
+                    showVerificationPanel(email);
+                    setStatus("Verification code sent to your email. Enter it below to complete the enquiry.", "success");
+                } catch (error) {
+                    console.error("Verification email failed:", error);
+                    setStatus(error.message || "Unable to send verification code. Please configure email verification.", "error");
+                }
+                return;
+            }
+
+            if (!emailVerified) {
+                if (!verifyCodeInput()) {
+                    return;
+                }
+            }
+
+            if (emailVerified) {
+                await submitFormData();
+            }
+        }
+
+        verifyCodeButton.addEventListener("click", async () => {
+            if (verifyCodeInput()) {
+                await submitFormData();
             }
         });
+
+        resendCodeButton.addEventListener("click", async () => {
+            clearErrors();
+            setStatus("");
+
+            if (!verificationSent) {
+                setStatus("Please submit the enquiry form first to receive a verification code.", "error");
+                return;
+            }
+
+            try {
+                const email = document.getElementById("email").value.trim();
+                await sendVerificationCode(email);
+                setStatus("Verification code resent. Check your email.", "success");
+            } catch (error) {
+                console.error("Resend verification failed:", error);
+                setStatus(error.message || "Unable to resend verification code.", "error");
+            }
+        });
+
+        leadForm.addEventListener("submit", submitLeadForm);
+
+        ["input", "change"].forEach((eventName) => {
+            leadForm.addEventListener(eventName, (event) => {
+                const field = event.target.closest(".form-field");
+                if (field) {
+                    field.classList.remove("invalid");
+                    const help = field.querySelector(".field-help");
+                    if (help) help.textContent = "";
+                }
+
+                if (event.target.id === "email" && verificationSent) {
+                    verificationSent = false;
+                    emailVerified = false;
+                    verificationCode = "";
+                    verificationExpiresAt = 0;
+                    hideVerificationPanel();
+                    setStatus("");
+                }
+            });
+        });
+        } // end if (leadForm)
 
         document.getElementById("year").textContent = new Date().getFullYear();
         loadAnalytics();
